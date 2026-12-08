@@ -1,0 +1,728 @@
+﻿<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Radivexa AI | Imaging workspace
+        </title>
+        <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 24px;
+        }
+
+        body {
+            margin: 0;
+            background: #f5f1ef;
+            color: #30272d;
+            font: 15px/1.6 system-ui,sans-serif;
+        }
+
+        aside {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: 244px;
+            background: #29232c;
+            color: #f8eff4;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            z-index: 5;
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: 750;
+            letter-spacing: -1px;
+        }
+
+        .brand span {
+            color: #d9a4b7;
+        }
+
+        .eyebrow {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: #986378;
+        }
+
+        aside small {
+            color: #c4b3c0;
+        }
+
+        nav {
+            display: grid;
+            gap: 7px;
+            margin-top: 38px;
+        }
+
+        nav a {
+            color: #d8cbd5;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 9px;
+            border-left: 3px solid transparent;
+        }
+
+        nav a.active,nav a:hover {
+            background: #493340;
+            color: white;
+            border-left-color: #d9a4b7;
+        }
+
+        .sidefoot {
+            margin-top: auto;
+            font-size: 12px;
+            color: #c4b3c0;
+        }
+
+        main {
+            margin-left: 244px;
+            padding: 32px;
+            max-width: 1700px;
+        }
+
+        h1,h2,h3,p {
+            margin-top: 0;
+        }
+
+        h1 {
+            font-size: clamp(30px,4vw,49px);
+            line-height: 1.12;
+            letter-spacing: -1.8px;
+            margin-bottom: 16px;
+        }
+
+        h2 {
+            font-size: 23px;
+            letter-spacing: -.5px;
+            margin-bottom: 16px;
+        }
+
+        h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            background: #382b38;
+            color: #fff;
+            padding: 38px;
+            border-radius: 20px;
+            min-height: 270px;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero>div {
+            position: relative;
+            z-index: 1;
+            max-width: 65%;
+        }
+
+        .hero p {
+            color: #e5d4df;
+        }
+
+        .hero svg {
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 55%;
+            height: 100%;
+            opacity: .65;
+        }
+
+        .hero .eyebrow {
+            color: #e7b6ca;
+        }
+
+        .notice {
+            padding: 13px 18px;
+            border: 1px solid #dec8c0;
+            background: #fff8f3;
+            border-radius: 10px;
+            margin: 20px 0;
+            color: #754c43;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 18px;
+        }
+
+        .stats {
+            grid-template-columns: repeat(3,minmax(0,1fr));
+            margin: 20px 0;
+        }
+
+        .panel,.stat {
+            background: #fff;
+            border: 1px solid #e8dfdf;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 5px 18px #39253108;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 25px;
+            color: #783c56;
+        }
+
+        .muted {
+            color: #796c75;
+            font-size: 13px;
+        }
+
+        section {
+            margin-bottom: 24px;
+            scroll-margin-top: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 650;
+            margin: 12px 0 6px;
+        }
+
+        select,input,button {
+            font: inherit;
+            max-width: 100%;
+        }
+
+        select,input[type=file] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d9cbd1;
+            border-radius: 9px;
+            background: #fcfafb;
+        }
+
+        button,.cta {
+            display: inline-block;
+            background: #783c56;
+            color: white;
+            border: 0;
+            border-radius: 9px;
+            padding: 11px 17px;
+            font-weight: 650;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        button:hover,.cta:hover {
+            background: #592b40;
+        }
+
+        button:disabled {
+            opacity: .55;
+            cursor: wait;
+        }
+
+        .secondary {
+            background: #eee5e9;
+            color: #65364c;
+        }
+
+        .secondary:hover {
+            background: #e1d0d8;
+        }
+
+        .danger {
+            background: #fff0ed;
+            color: #923d43;
+        }
+
+        .danger:hover {
+            background: #f5d8d5;
+        }
+
+        .actions {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap;
+            margin: 14px 0;
+        }
+
+        .scan {
+            width: 100%;
+            max-height: 360px;
+            object-fit: contain;
+            background: #211d23;
+            border-radius: 12px;
+            margin-top: 12px;
+        }
+
+        .empty {
+            padding: 25px;
+            text-align: center;
+            border: 1px dashed #d9cbd1;
+            border-radius: 12px;
+            color: #796c75;
+        }
+
+        .score {
+            margin: 14px 0;
+        }
+
+        .scoreline {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .track {
+            height: 9px;
+            background: #eee6eb;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .fill {
+            height: 100%;
+            background: #a45d7d;
+            border-radius: 10px;
+        }
+
+        .highlight {
+            background: #f5edf2;
+            border-radius: 12px;
+            padding: 16px;
+            margin: 12px 0;
+        }
+
+        .highlight strong {
+            font-size: 23px;
+            display: block;
+            color: #783c56;
+        }
+
+        .tablewrap {
+            overflow: auto;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            text-align: left;
+        }
+
+        td,th {
+            padding: 12px;
+            border-bottom: 1px solid #eee5e9;
+            white-space: nowrap;
+        }
+
+        th {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #796c75;
+        }
+
+        footer {
+            color: #796c75;
+            font-size: 12px;
+            padding: 12px 0;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media(max-width:850px) {
+            aside {
+                position: sticky;
+                top: 0;
+                width: 100%;
+                padding: 10px 16px;
+            }
+
+            .brand {
+                font-size: 20px;
+            }
+
+            aside small,.sidefoot {
+                display: none;
+            }
+
+            nav {
+                display: flex;
+                overflow: auto;
+                margin-top: 6px;
+                gap: 3px;
+            }
+
+            nav a {
+                white-space: nowrap;
+                padding: 8px;
+                font-size: 12px;
+            }
+
+            main {
+                margin: 0;
+                padding: 16px;
+            }
+
+            html {
+                scroll-padding-top: 115px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2,minmax(0,1fr));
+            }
+
+            .hero {
+                padding: 24px;
+            }
+
+            .hero>div {
+                max-width: 100%;
+            }
+
+            .hero svg {
+                opacity: .18;
+            }
+
+        }
+
+        </style>
+    </head>
+    <body>
+        <aside>
+            <div class="brand">Radivexa <span>AI</span>
+            </div><small>Diagnostic imaging research</small>
+            <nav aria-label="Sections"><a href="#overview" class="active">Overview</a><a href="#analysis">Scan analysis</a><a href="#explainability">Explainable AI</a><a href="#performance">Model performance</a><a href="#records">Scan history</a><a href="#about">About</a>
+            </nav>
+            <div class="sidefoot">LOCAL RESEARCH WORKSPACE<br>Not for clinical diagnosis
+            </div>
+        </aside>
+        <main>
+            <section id="overview">
+                <div class="hero">
+                    <svg viewBox="0 0 420 300" aria-hidden="true">
+                        <defs><radialGradient id="g"><stop stop-color="#e0c4d6" stop-opacity=".5"/><stop offset="1" stop-color="#382b38" stop-opacity="0"/></radialGradient>
+                        </defs><rect width="420" height="300" fill="url(#g)"/>
+                        <g fill="none" stroke="#e8d5e2" stroke-width="2"><ellipse cx="255" cy="145" rx="113" ry="126"/><ellipse cx="255" cy="145" rx="99" ry="112"/><path d="M255 39 C220 22 177 64 173 111 C151 149 179 219 225 240 L255 225 L285 240 C331 219 359 149 337 111 C333 64 290 22 255 39Z"/><path d="M255 45V225 M245 112 Q210 82 190 125 T225 207 M265 112 Q300 82 320 125 T285 207 M243 145 Q210 119 204 157 T240 188 M267 145 Q300 119 306 157 T270 188"/><ellipse cx="255" cy="150" rx="23" ry="31" stroke-dasharray="4 5"/><path d="M110 145H400 M255 8V285" stroke-dasharray="3 8" opacity=".5"/>
+                        </g>
+                        <g fill="#e8d5e2" font-size="10" font-family="monospace"><text x="125" y="20">AXIAL / RESEARCH</text><text x="280" y="285">MRI SCHEMATIC</text>
+                        </g>
+                    </svg>
+                    <div>
+                        <p class="eyebrow">Intelligent imaging workspace
+                        </p>
+                        <h1>Clarity beyond<br>the scan.
+                        </h1>
+                        <p>Explore brain MRI and chest X-ray model outputs with explainable AI and structured research reports.
+                        </p><a class="cta" href="#analysis"> Start scan analysis &rarr;</a>
+                    </div>
+                </div>
+                <div class="notice">Research use only Â· Upload de-identified images Â· Radiologist review required.
+                </div>
+                <div class="grid stats">
+                    <div class="stat"><span class="muted">Imaging modalities</span><strong>2</strong>MRI &amp; X-ray
+                    </div>
+                    <div class="stat"><span class="muted">Supported labels</span><strong>10</strong>4 MRI Â· 6 X-ray
+                    </div>
+                    <div class="stat"><span class="muted">Explainability</span><strong>Grad-CAM</strong>Model attention
+                    </div>
+                </div>
+            </section>
+            <section id="analysis">
+                <p class="eyebrow">Imaging
+                </p>
+                <h2>Scan analysis
+                </h2>
+                <div class="grid">
+                    <div class="panel">
+                        <h3>Upload medical scan
+                        </h3>
+                        <form id="form">
+                            <label for="modality">Scan modality
+                            </label>
+                            <select id="modality" name="modality">
+                                <option value="xray">Chest X-ray
+                                </option>
+                                <option value="mri">Brain MRI
+                                </option>
+                            </select>
+                            <label for="file">Select image
+                            </label>
+                            <input id="file" type="file" name="file" accept=".dcm,.dicom,.png,.jpg,.jpeg,.jfif,.webp,.bmp,.tif,.tiff" required>
+                            <p class="muted">PNG, JPEG, JFIF, WebP, BMP, TIFF or supported single-frame grayscale DICOM.
+                            </p>
+                            <img class="scan" id="preview" alt="Uploaded scan preview" hidden>
+                            <p id="previewNote" class="muted">
+                            </p>
+                            <button id="submit" type="submit">Analyze scan â†’
+                            </button>
+                        </form>
+                    </div>
+                    <div class="panel">
+                        <h3>Model output
+                        </h3>
+                        <div id="result" aria-live="polite" class="empty">Awaiting scan
+                        </div>
+                        <div id="scores">
+                        </div>
+                        <p id="report" class="muted">
+                        </p>
+                    </div>
+                </div>
+            </section>
+            <section id="explainability">
+                <p class="eyebrow">Interpretation
+                </p>
+                <h2>Explainable AI Â· Grad-CAM
+                </h2>
+                <div class="panel">
+                    <div id="heatEmpty" class="empty">Analyze a scan to view the model attention overlay, if available.
+                    </div>
+                    <img class="scan" id="heat" alt="Grad-CAM model attention overlay" hidden>
+                    <p class="muted">Highlighted regions influence the model output. They are not verified disease locations or segmentation masks.
+                    </p>
+                </div>
+            </section>
+            <section id="performance">
+                <p class="eyebrow">Evaluation
+                </p>
+                <h2>Model performance
+                </h2>
+                <div class="panel">
+                    <h3>Measured baseline results
+                    </h3>
+                    <p class="muted">Initial 400-image, one-epoch models. Improved model results have not been supplied.
+                    </p>
+                    <div class="tablewrap">
+                        <table>
+                            <thead>
+                                <tr><th>Metric</th><th>Baseline</th><th>Improved</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>MRI accuracy</td><td>33.94%</td><td>Pending</td>
+                                </tr>
+                                <tr><td>MRI macro F1</td><td>0.24</td><td>Pending</td>
+                                </tr>
+                                <tr><td>X-ray exact match</td><td>67.57%</td><td>Pending</td>
+                                </tr>
+                                <tr><td>X-ray macro F1</td><td>0.02</td><td>Pending</td>
+                                </tr>
+                                <tr><td>X-ray micro recall</td><td>0.04</td><td>Pending</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="muted">Exact match accuracy alone is misleading for imbalanced disease labels. Baseline performance is insufficient for clinical use.
+                    </p>
+                </div>
+            </section>
+            <section id="records">
+                <p class="eyebrow">Records
+                </p>
+                <h2>Scan history
+                </h2>
+                <div class="panel">
+                    <div class="actions">
+                        <button id="refresh" class="secondary" type="button">
+    &#8635; Refresh history
+</button>
+                        <button id="clear" class="danger" type="button">Delete all
+                        </button>
+                    </div>
+                    <p id="historyStatus" role="status" class="muted">
+                    </p>
+                    <div class="tablewrap">
+                        <table>
+                            <thead>
+                                <tr><th>Date</th><th>Modality</th><th>Status</th><th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            <section id="about">
+                <p class="eyebrow">Project
+                </p>
+                <h2>About Radivexa AI
+                </h2>
+                <div class="grid">
+                    <div class="panel">
+                        <h3>Brain MRI
+                        </h3>
+                        <p>Glioma, Meningioma, Pituitary tumor and No tumor. Multiclass model using softmax scores.
+                        </p>
+                       <p class="muted">Deep learning-based brain MRI analysis</p>
+                        </p>
+                    </div>
+                    <div class="panel">
+                        <h3>Chest X-ray
+                        </h3>
+                        <p>Atelectasis, Cardiomegaly, Edema, Effusion, Pneumonia and Pneumothorax. Multilabel model using sigmoid scores.
+                        </p>
+                        <p class="muted">Deep learning-based chest X-ray analysis</p>
+                    </div>
+                </div>
+            </section>
+            <footer>Radivexa AI Â· FastAPI / PyTorch / SQLite Â· Research prototype
+            </footer>
+        </main>
+        <script>
+
+    // DOM helper and navigation
+    const $ = id => document.getElementById(id);
+    let url;
+    const links = [...document.querySelectorAll('nav a')];
+    function active(id) { links.forEach(a => { const on = a.hash === '#' + id; a.classList.toggle('active', on); if (on)
+        a.setAttribute('aria-current', 'location');
+    else
+        a.removeAttribute('aria-current'); }); }
+    function syncNav() { const sections = [...document.querySelectorAll('main section')]; const offset = document.querySelector('aside').getBoundingClientRect().height < 200 ? 130 : 90; let current = sections[0]; for (const s of sections)
+        if (s.getBoundingClientRect().top <= offset)
+            current = s; if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 5)
+        current = sections.at(-1); active(current.id); }
+    window.addEventListener('scroll', syncNav, { passive: true });
+    links.forEach(a => a.addEventListener('click', () => active(a.hash.slice(1))));
+    syncNav();
+
+    // Preview selected image
+    $('file').onchange = e => { if (url)
+        URL.revokeObjectURL(url); const f = e.target.files[0]; const visible = !!f && /\.(png|jpe?g|jfif|webp|bmp)$/i.test(f.name); $('preview').hidden = !visible; $('previewNote').textContent = f && !visible ? 'Preview unavailable before server analysis for this format.' : ''; if (visible) {
+        url = URL.createObjectURL(f);
+        $('preview').src = url;
+    } };
+
+    // Communicate with FastAPI
+    async function request(path, opts) { if (location.protocol === 'file:')
+        throw Error('Open the dashboard at http://127.0.0.1:8000 instead of opening the HTML file directly.'); let r; try {
+        r = await fetch(path, { cache: 'no-store', ...opts });
+    }
+    catch {
+        throw Error('Cannot reach FastAPI. Check that the server is running and open http://127.0.0.1:8000.');
+    } const raw = await r.text(); let j; try {
+        j = raw ? JSON.parse(raw) : null;
+    }
+    catch {
+        throw Error('Unexpected server response (HTTP ' + r.status + ').');
+    } if (!r.ok)
+        throw Error(typeof j?.detail === 'string' ? j.detail : 'Request failed (HTTP ' + r.status + ').'); return j; }
+
+    // Display model scores and Grad-CAM
+    function render(j) { $('scores').replaceChildren(); $('report').textContent = j.report || ''; const entries = Object.entries(j.scores || {}).filter(([, v]) => typeof v === 'number' && Number.isFinite(v)).sort((a, b) => b[1] - a[1]); $('result').className = entries.length ? 'highlight' : 'empty'; $('result').textContent = j.status || 'Model output'; if (entries.length) {
+        const top = document.createElement('strong');
+        top.textContent = entries[0][0] + ' Â· ' + (entries[0][1] * 100).toFixed(2) + '%';
+        $('result').append(top, document.createTextNode('Highest model score â€” not a diagnosis'));
+        for (const [name, value] of entries) {
+            const item = document.createElement('div');
+            item.className = 'score';
+            const line = document.createElement('div');
+            line.className = 'scoreline';
+            const label = document.createElement('span'), num = document.createElement('b');
+            label.textContent = name;
+            num.textContent = (value * 100).toFixed(2) + '%';
+            line.append(label, num);
+            const track = document.createElement('div'), fill = document.createElement('div');
+            track.className = 'track';
+            fill.className = 'fill';
+            fill.style.width = Math.max(0, Math.min(100, value * 100)) + '%';
+            track.append(fill);
+            item.append(line, track);
+            $('scores').append(item);
+        }
+    } if (j.heatmap) {
+        $('heat').src = j.heatmap;
+        $('heat').hidden = false;
+        $('heatEmpty').hidden = true;
+    } }
+
+    // Retrieve and delete scan history
+    let historySeq = 0;
+    async function loadHistory() { const seq = ++historySeq; $('refresh').disabled = true; $('historyStatus').textContent = 'Loading historyâ€¦'; try {
+        const rows = await request('/history');
+        if (seq !== historySeq)
+            return;
+        if (!Array.isArray(rows))
+            throw Error('Unexpected history format.');
+        $('history').replaceChildren();
+        for (const row of rows) {
+            const tr = document.createElement('tr');
+            for (const v of [row.date, row.modality, row.status]) {
+                const td = document.createElement('td');
+                td.textContent = v ?? 'â€”';
+                tr.append(td);
+            }
+            const td = document.createElement('td'), b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'danger';
+            b.textContent = 'Delete';
+            b.onclick = async () => { if (!confirm('Delete this record?'))
+                return; b.disabled = true; try {
+                await request('/history/' + encodeURIComponent(row.id), { method: 'DELETE' });
+                await loadHistory();
+            }
+            catch (e) {
+                $('historyStatus').textContent = e.message;
+                b.disabled = false;
+            } };
+            td.append(b);
+            tr.append(td);
+            $('history').append(tr);
+        }
+        $('historyStatus').textContent = rows.length ? rows.length + ' record(s) | Updated ' + new Date().toLocaleTimeString() : 'No scan history yet.';
+    }
+    catch (e) {
+        if (seq === historySeq)
+            $('historyStatus').textContent = 'History unavailable: ' + e.message;
+    }
+    finally {
+        if (seq === historySeq)
+            $('refresh').disabled = false;
+    } }
+
+    // Submit scan for analysis
+    $('form').onsubmit = async (e) => { e.preventDefault(); $('submit').disabled = true; $('result').className = 'empty'; $('result').textContent = 'Analyzing scanâ€¦'; $('scores').replaceChildren(); $('report').textContent = ''; $('heat').hidden = true; $('heatEmpty').hidden = false; try {
+        render(await request('/analyze', { method: 'POST', body: new FormData(e.target) }));
+        await loadHistory();
+    }
+    catch (e) {
+        $('result').textContent = 'Analysis failed: ' + e.message;
+    }
+    finally {
+        $('submit').disabled = false;
+    } };
+
+    // History button event handlers
+    $('refresh').onclick = loadHistory;
+    $('clear').onclick = async () => { if (!confirm('Delete all scan history?'))
+        return; $('clear').disabled = true; try {
+        await request('/history', { method: 'DELETE' });
+        await loadHistory();
+    }
+    catch (e) {
+        $('historyStatus').textContent = e.message;
+    }
+    finally {
+        $('clear').disabled = false;
+    } };
+    loadHistory();
+        </script>
+    </body>
+</html>
+
+
