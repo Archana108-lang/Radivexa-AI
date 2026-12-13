@@ -31,13 +31,25 @@ Radivexa AI is a local deep learning application for brain MRI and chest X-ray a
 Add screenshots of your running application to `docs/images/` and uncomment the corresponding image references.
 
 ### 3.1 Overview dashboard
-<!-- ![Overview](docs/images/dashboard.png) -->
+<img width="959" height="409" alt="image" src="https://github.com/user-attachments/assets/00533f73-a9db-4fae-86ea-ac0403e7c3d8" />
+
 ### 3.2 Scan analysis and model scores
-<!-- ![Analysis](docs/images/analysis.png) -->
+<img width="959" height="413" alt="image" src="https://github.com/user-attachments/assets/80db1eae-c6ac-4ea1-86e3-eeb752c4d42f" />
+
 ### 3.3 Grad-CAM visualization
-<!-- ![Grad-CAM](docs/images/gradcam.png) -->
-### 3.4 Scan history
-<!-- ![History](docs/images/history.png) -->
+<img width="958" height="344" alt="image" src="https://github.com/user-attachments/assets/d93c1a56-7483-45f7-9f01-35236a6b02a3" />
+
+###3.4 Model performance
+<img width="938" height="399" alt="image" src="https://github.com/user-attachments/assets/d5df9d9b-0dbb-4e30-af85-524d0fc1563e" />
+
+
+### 3.5 Scan history
+<img width="949" height="391" alt="image" src="https://github.com/user-attachments/assets/0ef358ed-dec0-4ad6-afee-b284ff40d830" />
+
+### 3.6 About
+<img width="941" height="395" alt="image" src="https://github.com/user-attachments/assets/a631eb07-bdc1-45f8-a2b8-28f52e1e10e2" />
+
+
 
 ## 04 · Technology stack
 
